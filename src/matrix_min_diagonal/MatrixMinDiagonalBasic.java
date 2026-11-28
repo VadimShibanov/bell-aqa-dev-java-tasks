@@ -1,8 +1,8 @@
-package Task2.SecondWay;
+package matrix_min_diagonal;
 
-public class Task2 {
+public class MatrixMinDiagonalBasic {
     public static void main(String[] args) {
-        int[][] matrixFive = {
+        int[][] example1 = {
                 {1, 2, 3, 4, 5},
                 {5, 7, 9, 2, 1},
                 {0, 9, 1, 8, 7},
@@ -10,16 +10,22 @@ public class Task2 {
                 {99, 100, -2, 3, 1}
         };
 
-        int[][] matrixFour = {
+        int[][] example2 = {
                 {1, 2, 3, 4},
                 {5, 7, 9, 2},
                 {0, 9, 1, 8},
-                {6, 3, 6, 6},
-                {6, 3, 6, 6},
                 {6, 3, 6, 6}
         };
 
-        System.out.println(findMinInMatrix(matrixFour));
+        int[][] example3 = {
+                {1, 8, 2, 2, 13},
+                {6, 7, 33, 1, 12},
+                {3, 2, 24, 5, -2},
+                {75, 68, 9, 5, 0},
+                {2, 88, 55, -5, 56}
+        };
+
+        System.out.println(findMinInMatrix(example3));
     }
 
     private static int findMinInMatrix(int[][] matrix) {

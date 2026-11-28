@@ -1,8 +1,8 @@
-package Task3.FirstWay;
+package matrix_frames;
 
 import java.util.Scanner;
 
-public class Task3 {
+public class MatrixFramesFinal {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
@@ -29,5 +29,3 @@ public class Task3 {
         scanner.close();
     }
 }
-
-

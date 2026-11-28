@@ -1,18 +1,18 @@
-package Task3.SecondWay;
+package matrix_frames;
 
 import java.util.Arrays;
 import java.util.Scanner;
 
-public class Task3 {
+public class MatrixFramesBasic {
     public static void main(String[] args) {
         fillingMatrix();
     }
 
     public static void fillingMatrix() {
         Scanner scanner = new Scanner(System.in);
-        System.out.println("Введите количество строк");
+        System.out.println("Введите количество строк: ");
         int lineAmount = scanner.nextInt();
-        System.out.println("Введите количество столбцов");
+        System.out.println("Введите количество столбцов: ");
         int columnAmount = scanner.nextInt();
 
         int[][] matrix = new int[lineAmount][columnAmount];
