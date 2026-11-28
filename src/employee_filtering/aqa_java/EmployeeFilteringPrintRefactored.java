@@ -1,13 +1,8 @@
-package Task1;
+package employee_filtering.aqa_java;
 
 import java.util.*;
 
-public class FourhWay {
-
-    private static final String KEY_AGE = "Возраст";
-    private static final String KEY_SALARY = "Зарплата";
-    private static final String KEY_NAME = "Имя";
-
+public class EmployeeFilteringPrintRefactored {
     public static void main(String[] args) {
         List<Map<String, String>> employees = getListOfEmployees();
 
@@ -25,7 +20,6 @@ public class FourhWay {
     }
 
     public static List<Map<String, String>> getListOfEmployees() {
-        String v = null;
         Map<String, String> employee1 = new HashMap<>();
         employee1.put("Имя", "Кирилл");
         employee1.put("Возраст", "26");
@@ -46,7 +40,7 @@ public class FourhWay {
 
         Map<String, String> employee4 = new HashMap<>();
         employee4.put("Имя", "Дементий");
-        employee4.put("Возраст", "35");
+        employee4.put("Возраст", "30");
         employee4.put("Должность", "dev-ops");
         employee4.put("Зарплата", "1500$");
 
@@ -61,15 +55,19 @@ public class FourhWay {
         List<Integer> numbers = new ArrayList<>();
 
         for (int i = 0; i < employees.size(); i++) {
-            String valueOfAge = employees.get(i).get(KEY_AGE);
-            if (valueOfAge != null && !valueOfAge.isBlank()) {
-                try {
-                    int integerValueOfAge = Integer.parseInt(valueOfAge.trim());
-                    if (integerValueOfAge < 30) {
-                        numbers.add(i);
+            for (Map.Entry<String, String> entry : employees.get(i).entrySet()) {
+                String valueOfAge = entry.getValue();
+                if (entry.getKey().equals("Возраст") && valueOfAge != null) {
+                    if (!valueOfAge.isBlank()) {
+                        try {
+                            int integerValueOfAge = Integer.parseInt(valueOfAge.trim());
+                            if (integerValueOfAge < 30) {
+                                numbers.add(i);
+                            }
+                        } catch (NumberFormatException e) {
+                            System.err.println("Пропущен некорректный возраст у сотрудника №" + i + ": '" + valueOfAge + "'");
+                        }
                     }
-                } catch (NumberFormatException e) {
-                    System.err.println("Пропущен некорректный возраст у сотрудника №" + i + ": '" + valueOfAge + "'");
                 }
             }
         }
@@ -80,39 +78,50 @@ public class FourhWay {
     public static List<Integer> getPositionsOfEmpWithSalaryInRub(List<Map<String, String>> employees) {
         List<Integer> numbers = new ArrayList<>();
 
+        outerLoop:
         for (int i = 0; i < employees.size(); i++) {
-            String salary = employees.get(i).get(KEY_SALARY);
-
-            if (salary != null && !salary.isBlank()) {
-                String lowerSalary = salary.toLowerCase().trim();
-                if (lowerSalary.contains("руб") && !lowerSalary.contains("$")) {
-                    numbers.add(i);
+            middleLoop:
+            for (Map.Entry<String, String> entry : employees.get(i).entrySet()) {
+                if (entry.getKey().equals("Зарплата") && entry.getValue() != null) {
+                    innerLoop:
+                    for (char symbol : entry.getValue().toCharArray()) {
+                        if (symbol == '$') {
+                            continue outerLoop;
+                        }
+                    }
                 }
             }
+            numbers.add(i);
         }
 
         return numbers;
     }
 
     public static Optional<Double> middleAgeOfEmps(List<Map<String, String>> employees) {
-        double totalAge = 0;
+        double age = 0;
         int validCount = 0;
 
         for (int i = 0; i < employees.size(); i++) {
-            String valueOfAge = employees.get(i).get(KEY_AGE);
-
-            if (valueOfAge != null && !valueOfAge.isBlank()) {
-                try {
-                    int integerValueOfAge = Integer.parseInt(valueOfAge.trim());
-                    totalAge += integerValueOfAge;
-                    validCount++;
-                } catch (NumberFormatException e) {
-                    System.err.println("Пропущен некорректный возраст у сотрудника #" + i + ": '" + valueOfAge + "'");
+            for (Map.Entry<String, String> entry : employees.get(i).entrySet()) {
+                String valueOfAge = entry.getValue();
+                if (entry.getKey().equals("Возраст") && valueOfAge != null) {
+                    if (!valueOfAge.isBlank()) {
+                        try {
+                            age = age + Integer.parseInt(entry.getValue().trim());
+                            validCount++;
+                        } catch (NumberFormatException e) {
+                            System.err.println("Пропущен некорректный возраст у сотрудника №" + i + ": '" + valueOfAge + "'");
+                        }
+                    }
                 }
             }
         }
 
-        return validCount > 0 ? Optional.of(totalAge / validCount) : Optional.empty();
+        if (validCount > 0) {
+            return Optional.of(age / validCount);
+        } else {
+            return Optional.empty();
+        }
     }
 
     public static void printYoungEmp(List<Integer> numbers, List<Map<String, String>> employees) {
@@ -122,6 +131,6 @@ public class FourhWay {
     }
 
     private static String getEmployeeName(Map<String, String> employee) {
-        return employee.getOrDefault(KEY_NAME, "Неизвестно");
+        return employee.getOrDefault("Имя", "Неизвестно");
     }
 }

@@ -1,15 +1,15 @@
-package Task4.ThirdWay;
+package basket_impl.basket_impl_lambda;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
 
-public class BasketImpl implements Basket {
+public class BasketImplLambda implements Basket {
 
     private final HashMap<String, Integer> products;
 
-    public BasketImpl() {
+    public BasketImplLambda() {
         this.products = new HashMap<>();
     }
 
@@ -21,7 +21,7 @@ public class BasketImpl implements Basket {
             throw new IllegalArgumentException("Количество должно быть > 0");
         }
 
-        products.merge(product, quantity, (oldValue, newValue)-> Integer.sum(oldValue, newValue));
+        products.merge(product, quantity, (oldValue, newValue) -> Integer.sum(oldValue, newValue));
     }
 
     @Override

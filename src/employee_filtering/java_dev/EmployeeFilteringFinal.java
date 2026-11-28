@@ -1,9 +1,8 @@
-package Task1;
+package employee_filtering.java_dev;
 
 import java.util.*;
 
-public class Task1 {
-
+public class EmployeeFilteringFinal {
     private static final String KEY_AGE = "Возраст";
     private static final String KEY_SALARY = "Зарплата";
     private static final String KEY_NAME = "Имя";
@@ -27,34 +26,55 @@ public class Task1 {
     public static List<Map<String, String>> getListOfEmployees() {
         String v = null;
         Map<String, String> employee1 = new HashMap<>();
-        employee1.put("Имя", "Кирилл");
-        employee1.put("Возраст", "26");
+        employee1.put("Имя", "Максим");
+        employee1.put("Возраст", "32");
         employee1.put("Должность", "Middle java dev");
-        employee1.put("Зарплата", "150000 руб");
+        employee1.put("Зарплата", " $ 1200");
 
         Map<String, String> employee2 = new HashMap<>();
-        employee2.put("Имя", "Виталий");
-        employee2.put("Возраст", "28");
-        employee2.put("Должность", "Senior java automation QA");
-        employee2.put("Зарплата", "2000$");
+        employee2.put("Имя", "Иван");
+        employee2.put("Возраст", "25");
+        employee2.put("Должность", "Junior Java dev");
+        employee2.put("Зарплата", "50000 ₽");
 
         Map<String, String> employee3 = new HashMap<>();
-        employee3.put("Имя", "Александр");
-        employee3.put("Возраст", "31");
-        employee3.put("Должность", "junior functional tester");
-        employee3.put("Зарплата", "50000 руб");
+        employee3.put("Имя", "Мария");
+        employee3.put("Возраст", "35");
+        employee3.put("Должность", "Senior Java automation QA");
+        employee3.put("Зарплата", "160000 ₽");
 
         Map<String, String> employee4 = new HashMap<>();
-        employee4.put("Имя", "Дементий");
-        employee4.put("Возраст", "35");
-        employee4.put("Должность", "dev-ops");
-        employee4.put("Зарплата", "1500$");
+        employee4.put("Имя", "Петр");
+        employee4.put("Возраст", "28");
+        employee4.put("Должность", "Dev-ops");
+        employee4.put("Зарплата", "1700$");
+
+        Map<String, String> employee5 = new HashMap<>();
+        employee5.put("Имя", "Анна");
+        employee5.put("Возраст", "31");
+        employee5.put("Должность", "Middle functional tester");
+        employee5.put("Зарплата", "€ 1100");
+
+        Map<String, String> employee6 = new HashMap<>();
+        employee6.put("Имя", "Кирилл");
+        employee6.put("Возраст", "36");
+        employee6.put("Должность", "Senior Java dev");
+        employee6.put("Зарплата", "€ 2500");
+
+        Map<String, String> employee7 = new HashMap<>();
+        employee7.put("Имя", "Дмитрий");
+        employee7.put("Возраст", "22");
+        employee7.put("Должность", "Junior java automation Q");
+        employee7.put("Зарплата", "45000 ₽");
 
         return List.of(
                 employee1,
                 employee2,
                 employee3,
-                employee4);
+                employee4,
+                employee5,
+                employee6,
+                employee7);
     }
 
     public static List<Integer> getPositionsOfYoungEmp(List<Map<String, String>> employees) {
@@ -85,7 +105,7 @@ public class Task1 {
 
             if (salary != null && !salary.isBlank()) {
                 String lowerSalary = salary.toLowerCase().trim();
-                if (lowerSalary.contains("руб") && !lowerSalary.contains("$")) {
+                if (lowerSalary.contains("₽") && !lowerSalary.contains("$") && !lowerSalary.contains("€")) {
                     numbers.add(i);
                 }
             }

@@ -1,8 +1,8 @@
-package Task4.ThirdWay;
+package basket_impl.basket_impl_lambda;
 
 public class Main {
     public static void main(String[] args) {
-        Basket basket = new BasketImpl();
+        Basket basket = new BasketImplLambda();
 
         String oranges = "Orange";
         basket.addProduct(oranges, 100);

@@ -1,12 +1,12 @@
-package Task4.FirstWay;
+package basket_impl.basket_impl_final;
 
 import java.util.*;
 
-public class BasketImpl implements Basket {
+public class BasketImplFinal implements Basket {
 
     private final Map<String, Integer> products;
 
-    public BasketImpl() {
+    public BasketImplFinal() {
         this.products = new HashMap<>();
     }
 
@@ -20,7 +20,6 @@ public class BasketImpl implements Basket {
 
         products.merge(product, quantity, Integer::sum);
     }
-
 
     @Override
     public void removeProduct(String product) {
@@ -63,4 +62,3 @@ public class BasketImpl implements Basket {
         return products.getOrDefault(product, 0);
     }
 }
-

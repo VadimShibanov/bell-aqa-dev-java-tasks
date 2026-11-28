@@ -1,8 +1,8 @@
-package Task4.FirstWay;
+package basket_impl.basket_impl_final;
 
 public class Main {
     public static void main(String[] args) {
-        Basket basket = new BasketImpl();
+        Basket basket = new BasketImplFinal();
 
         String apples = "Apple";
         basket.addProduct(apples, 100);

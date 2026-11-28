@@ -1,8 +1,8 @@
-package Task2;
+package Task2.FirstWay;
 
 public class Task2 {
     public static void main(String[] args) {
-        int[][] matrix = {
+        int[][] matrixFive = {
                 {1, 2, 3, 4, 5},
                 {5, 7, 9, 2, 1},
                 {0, 9, 1, 8, 7},
@@ -10,14 +10,14 @@ public class Task2 {
                 {99, 100, -2, 3, 1}
         };
 
-        int[][] matrix1 = {
+        int[][] matrixFour = {
                 {1, 2, 3, 4},
                 {5, 7, 9, 2},
                 {0, 9, 1, 8},
                 {6, 3, 6, 6}
         };
 
-        System.out.println(findMinInMatrix(matrix1));
+        System.out.println(findMinInMatrix(matrixFour));
     }
 
     public static int findMinInMatrix(int[][] matrix) {
@@ -38,4 +38,3 @@ public class Task2 {
         return min;
     }
 }
-

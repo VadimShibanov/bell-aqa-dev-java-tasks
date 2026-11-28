@@ -1,14 +1,14 @@
-package Task4.SecondWay;
+package basket_impl.basket_impl_basic;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-public class BasketImpl implements Basket {
+public class BasketImplBasic implements Basket {
 
     private final HashMap<String, Integer> products;
 
-    public BasketImpl() {
+    public BasketImplBasic() {
         this.products = new HashMap<>();
     }
 
